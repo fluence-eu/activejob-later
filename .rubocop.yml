@@ -1,69 +1,22 @@
-AllCops:
-  TargetRubyVersion: 3.3
-  NewCops: enable
+# Omakase Ruby styling for Rails
+inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 
-# The codebase predates the shared single-quote convention — keep its
-# existing double-quote style rather than rewrite every file.
+# Overwrite or add rules to create your own house style
+#
+# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
+Layout/SpaceInsideArrayLiteralBrackets:
+  EnforcedStyle: no_space
+
 Style/StringLiterals:
-  EnforcedStyle: double_quotes
-  # ci-workflows bumps the version with a sed that only matches `VERSION = '…'`.
-  Exclude:
-    - lib/active_job/perform_later/version.rb
+  EnforcedStyle: single_quotes
+  Include:
+    - "**/*"
 
-Style/StringLiteralsInInterpolation:
-  EnforcedStyle: double_quotes
+Bundler/DuplicatedGem:
+  Enabled: true
 
-Naming/FileName:
-  Exclude:
-    - lib/activejob-later.rb
+Bundler/DuplicatedGroup:
+  Enabled: true
 
-# Guard clauses that raise keep their multi-line if/end form for
-# readability — modifier form buries the raise at the end of the line.
-Style/IfUnlessModifier:
-  Enabled: false
-
-# The generic Job is intentionally defined inside the :active_job load
-# hook so requiring the gem never forces Active Job to load early; the
-# compact in-block definition is the point of that design.
-Lint/ConstantDefinitionInBlock:
-  Exclude:
-    - lib/active_job/perform_later/job.rb
-
-Style/ClassAndModuleChildren:
-  Exclude:
-    - lib/active_job/perform_later/job.rb
-
-# The proxy is a BasicObject that forwards every call to a job — it
-# deliberately exposes no respond_to? surface of its own.
-Style/MissingRespondToMissing:
-  Exclude:
-    - lib/active_job/perform_later/proxy.rb
-
-# perform_later_job concentrates the macro's argument validation and
-# job-class generation in one deliberate, linear method.
-Metrics/AbcSize:
-  Max: 18
-
-Metrics/CyclomaticComplexity:
-  Max: 8
-
-Metrics/MethodLength:
-  Max: 18
-
-Metrics/PerceivedComplexity:
-  Max: 9
-
-Metrics:
-  Exclude:
-    - test/**/*
-
-# Test fixtures accumulate performed calls into RESULTS/REGISTRY
-# constants — they are mutable on purpose.
-Style/MutableConstant:
-  Exclude:
-    - test/**/*
-
-# Compact `private def` fixture stubs.
-Style/AccessModifierDeclarations:
-  Exclude:
-    - test/support/fixtures.rb
+Bundler/OrderedGems:
+  Enabled: true

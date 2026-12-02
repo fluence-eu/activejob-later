@@ -131,7 +131,7 @@ lib/active_job/perform_later/
 ## Code Conventions
 
 - `frozen_string_literal: true` on every Ruby file
-- Strings: double quotes
+- Strings: single quotes (unless interpolation is needed)
 - RuboCop: no rule disabling without justification
 - Version in `lib/active_job/perform_later/version.rb` — do not modify unless for an explicit release
 - YARD-style doc comments on all public methods
