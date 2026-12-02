@@ -42,7 +42,7 @@ class MacroClassTest < AJPLTestCase
 
   test 'proxy enqueues through the class job with its DSL applied' do
     assert_enqueued_with(job: ReportService::PerformLaterJob, queue: 'reports',
-                         args: ['ReportService', 'generate', ['2026-06'], {}]) do
+      args: ['ReportService', 'generate', ['2026-06'], {}]) do
       ReportService.perform_later.generate('2026-06')
     end
   end
