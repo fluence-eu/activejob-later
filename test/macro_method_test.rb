@@ -44,7 +44,7 @@ class MacroMethodTest < AJPLTestCase
   test 'method job constant is named after the method' do
     assert ExportService.const_defined?(:HeavyExportPerformLaterJob, false)
     assert_equal 'ExportService::HeavyExportPerformLaterJob',
-      ExportService::HeavyExportPerformLaterJob.name
+                 ExportService::HeavyExportPerformLaterJob.name
   end
 
   test 'punctuation is stripped from the constant name' do
