@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "test_helper"
+require 'test_helper'
 
 class DualRecord
   include GlobalID::Identification
@@ -40,38 +40,38 @@ class DualRecord
 end
 
 class MacroScopeTest < AJPLTestCase
-  test "scoped constants coexist without collision" do
+  test 'scoped constants coexist without collision' do
     assert DualRecord.const_defined?(:ClassSyncPerformLaterJob, false)
     assert DualRecord.const_defined?(:InstanceSyncPerformLaterJob, false)
   end
 
-  test "class call uses the class-scoped job" do
-    assert_enqueued_with(job: DualRecord::ClassSyncPerformLaterJob, queue: "class_sync") do
+  test 'class call uses the class-scoped job' do
+    assert_enqueued_with(job: DualRecord::ClassSyncPerformLaterJob, queue: 'class_sync') do
       DualRecord.perform_later.sync
     end
   end
 
-  test "instance call uses the instance-scoped job" do
+  test 'instance call uses the instance-scoped job' do
     record = DualRecord.new(1)
-    assert_enqueued_with(job: DualRecord::InstanceSyncPerformLaterJob, queue: "instance_sync") do
+    assert_enqueued_with(job: DualRecord::InstanceSyncPerformLaterJob, queue: 'instance_sync') do
       record.perform_later.sync
     end
   end
 
-  test "instance call ignores a class-scoped job and falls back to the generic job" do
+  test 'instance call ignores a class-scoped job and falls back to the generic job' do
     record = DualRecord.new(2)
     assert_enqueued_with(job: ActiveJob::PerformLater::Job) do
       record.perform_later.report
     end
   end
 
-  test "class call ignores an instance-scoped job and falls back to the generic job" do
+  test 'class call ignores an instance-scoped job and falls back to the generic job' do
     assert_enqueued_with(job: ActiveJob::PerformLater::Job) do
       DualRecord.perform_later.audit
     end
   end
 
-  test "invalid scope raises" do
+  test 'invalid scope raises' do
     assert_raises(ArgumentError) do
       Class.new do
         def self.x; end
@@ -80,7 +80,7 @@ class MacroScopeTest < AJPLTestCase
     end
   end
 
-  test "scope without a method name raises" do
+  test 'scope without a method name raises' do
     assert_raises(ArgumentError) do
       Class.new { perform_later_job(on: :class) { queue_as :nope } }
     end

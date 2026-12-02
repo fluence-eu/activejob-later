@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
-source "https://rubygems.org"
+source 'https://rubygems.org'
 
 gemspec
 
-gem "minitest"
-gem "rake"
+gem 'minitest'
+gem 'rake'
 
 # Generates the per-activejob-version Gemfiles under gemfiles/ for the CI matrix.
-gem "appraisal", require: false
+gem 'appraisal', require: false
 
 # Curated dev/CI tooling — pulls in rubocop, reek, flog, flay, yard,
 # yardstick, simplecov, undercover (and brakeman + bundler-audit +
@@ -16,4 +16,4 @@ gem "appraisal", require: false
 # overhead is negligible). All pins live in the meta-gem; bumping a
 # tool here is `bundle update guardian-ci`.
 # https://github.com/fluence-eu/guardian-ci
-gem "guardian-ci", require: false
+gem 'guardian-ci', require: false
