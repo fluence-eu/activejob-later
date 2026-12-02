@@ -35,7 +35,7 @@ module ActiveJob
         unless VALID_SCOPES.include?(on)
           raise ArgumentError, "on: must be :class or :instance, got #{on.inspect}"
         end
-        raise ArgumentError, "on: requires a method name" if on && method_name.nil?
+        raise ArgumentError, 'on: requires a method name' if on && method_name.nil?
 
         const_name = PerformLater.job_const_name(method_name, on: on)
         if const_defined?(const_name, false)
@@ -44,7 +44,7 @@ module ActiveJob
 
         parent =
           if method_name
-            PerformLater.lookup_const(self, "PerformLaterJob") || PerformLater.resolved_base_job
+            PerformLater.lookup_const(self, 'PerformLaterJob') || PerformLater.resolved_base_job
           else
             PerformLater.resolved_base_job
           end

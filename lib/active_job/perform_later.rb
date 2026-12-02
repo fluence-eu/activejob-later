@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-require "active_job/perform_later/version"
-require "active_job/perform_later/job"
-require "active_job/perform_later/proxy"
-require "active_job/perform_later/mixin"
-require "active_job/perform_later/macro"
+require 'active_job/perform_later/version'
+require 'active_job/perform_later/job'
+require 'active_job/perform_later/proxy'
+require 'active_job/perform_later/mixin'
+require 'active_job/perform_later/macro'
 
 module ActiveJob
   # Runs any method of any class or instance in the background, either
@@ -30,7 +30,7 @@ module ActiveJob
       # @api public
       # @return [Class, String] defaults to `"ActiveJob::Base"`
       def base_job
-        @base_job ||= "ActiveJob::Base"
+        @base_job ||= 'ActiveJob::Base'
       end
 
       # Resolves {base_job} to a Class, constantizing it when configured
@@ -54,11 +54,11 @@ module ActiveJob
       #   class or module
       def target_ref(target)
         if target.is_a?(String)
-          raise ArgumentError, "String targets are not supported by perform_later"
+          raise ArgumentError, 'String targets are not supported by perform_later'
         end
         return target unless target.is_a?(Module)
 
-        target.name || raise(ArgumentError, "cannot perform_later on an anonymous class or module")
+        target.name || raise(ArgumentError, 'cannot perform_later on an anonymous class or module')
       end
 
       # Picks the job class used to enqueue `method_name` on `target`.
@@ -77,7 +77,7 @@ module ActiveJob
 
         [job_const_name(method_name, on: scope),
          job_const_name(method_name),
-         "PerformLaterJob"].each do |const_name|
+         'PerformLaterJob'].each do |const_name|
           job = lookup_const(klass, const_name)
           return job if job
         end
@@ -93,10 +93,10 @@ module ActiveJob
       # @return [String] e.g. `"SyncPerformLaterJob"`,
       #   `"ClassSyncPerformLaterJob"`
       def job_const_name(method_name, on: nil)
-        return "PerformLaterJob" if method_name.nil?
+        return 'PerformLaterJob' if method_name.nil?
 
-        prefix = on ? ActiveSupport::Inflector.camelize(on.to_s) : ""
-        base = ActiveSupport::Inflector.camelize(method_name.to_s.sub(/[?!=]\z/, ""))
+        prefix = on ? ActiveSupport::Inflector.camelize(on.to_s) : ''
+        base = ActiveSupport::Inflector.camelize(method_name.to_s.sub(/[?!=]\z/, ''))
         "#{prefix}#{base}PerformLaterJob"
       end
 

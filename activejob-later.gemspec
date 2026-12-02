@@ -1,25 +1,25 @@
 # frozen_string_literal: true
 
-require_relative "lib/active_job/perform_later/version"
+require_relative 'lib/active_job/perform_later/version'
 
 Gem::Specification.new do |spec|
-  spec.name          = "activejob-later"
+  spec.name          = 'activejob-later'
   spec.version       = ActiveJob::PerformLater::VERSION
-  spec.authors       = ["Jonathan PHILIPPE"]
-  spec.summary       = "Run any method of any class in the background via Active Job"
-  spec.homepage      = "https://github.com/fluence-eu/activejob-later"
-  spec.license       = "MIT"
+  spec.authors       = ['Jonathan PHILIPPE']
+  spec.summary       = 'Run any method of any class in the background via Active Job'
+  spec.homepage      = 'https://github.com/fluence-eu/activejob-later'
+  spec.license       = 'MIT'
 
-  spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = spec.homepage
-  spec.metadata["changelog_uri"] = "#{spec.homepage}/blob/main/CHANGELOG.md"
-  spec.metadata["github_repo"] = spec.homepage
-  spec.metadata["rubygems_mfa_required"] = "true"
+  spec.metadata['homepage_uri'] = spec.homepage
+  spec.metadata['source_code_uri'] = spec.homepage
+  spec.metadata['changelog_uri'] = "#{spec.homepage}/blob/main/CHANGELOG.md"
+  spec.metadata['github_repo'] = spec.homepage
+  spec.metadata['rubygems_mfa_required'] = 'true'
 
-  spec.required_ruby_version = ">= 3.3"
+  spec.required_ruby_version = '>= 3.3'
 
-  spec.files         = Dir["lib/**/*.rb", "README.md", "LICENSE"]
-  spec.require_paths = ["lib"]
+  spec.files         = Dir['lib/**/*.rb', 'README.md', 'LICENSE']
+  spec.require_paths = ['lib']
 
-  spec.add_dependency "activejob", ">= 7.1"
+  spec.add_dependency 'activejob', '>= 7.1'
 end

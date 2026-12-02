@@ -1,69 +1,83 @@
-AllCops:
-  TargetRubyVersion: 3.3
-  NewCops: enable
+# Omakase Ruby styling for Rails
+inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 
-# The codebase predates the shared single-quote convention — keep its
-# existing double-quote style rather than rewrite every file.
+# Overwrite or add rules to create your own house style
+#
+# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
+Layout/SpaceInsideArrayLiteralBrackets:
+  EnforcedStyle: no_space
+
 Style/StringLiterals:
-  EnforcedStyle: double_quotes
-  # ci-workflows bumps the version with a sed that only matches `VERSION = '…'`.
-  Exclude:
-    - lib/active_job/perform_later/version.rb
+  EnforcedStyle: single_quotes
+  Include:
+    - "**/*"
 
-Style/StringLiteralsInInterpolation:
-  EnforcedStyle: double_quotes
+Bundler/DuplicatedGem:
+  Enabled: true
 
-Naming/FileName:
-  Exclude:
-    - lib/activejob-later.rb
+Bundler/DuplicatedGroup:
+  Enabled: true
 
-# Guard clauses that raise keep their multi-line if/end form for
-# readability — modifier form buries the raise at the end of the line.
-Style/IfUnlessModifier:
-  Enabled: false
+Bundler/OrderedGems:
+  Enabled: true
 
-# The generic Job is intentionally defined inside the :active_job load
-# hook so requiring the gem never forces Active Job to load early; the
-# compact in-block definition is the point of that design.
-Lint/ConstantDefinitionInBlock:
-  Exclude:
-    - lib/active_job/perform_later/job.rb
+Style/UnlessLogicalOperators:
+  Enabled: true
+  EnforcedStyle: forbid_logical_operators
 
-Style/ClassAndModuleChildren:
-  Exclude:
-    - lib/active_job/perform_later/job.rb
+Style/CommandLiteral:
+  Enabled: true
+  EnforcedStyle: percent_x
 
-# The proxy is a BasicObject that forwards every call to a job — it
-# deliberately exposes no respond_to? surface of its own.
-Style/MissingRespondToMissing:
-  Exclude:
-    - lib/active_job/perform_later/proxy.rb
+Style/PercentLiteralDelimiters:
+  PreferredDelimiters:
+    '%x': '{}'
 
-# perform_later_job concentrates the macro's argument validation and
-# job-class generation in one deliberate, linear method.
-Metrics/AbcSize:
-  Max: 18
+Style/Lambda:
+  Enabled: true
+  EnforcedStyle: literal
 
-Metrics/CyclomaticComplexity:
-  Max: 8
+Layout/ArgumentAlignment:
+  Enabled: true
 
-Metrics/MethodLength:
-  Max: 18
+Layout/FirstHashElementIndentation:
+  Enabled: true
+  EnforcedStyle: consistent
 
-Metrics/PerceivedComplexity:
-  Max: 9
+Layout/EndAlignment:
+  EnforcedStyleAlignWith: start_of_line
 
-Metrics:
-  Exclude:
-    - test/**/*
+Layout/MultilineMethodCallIndentation:
+  Enabled: true
 
-# Test fixtures accumulate performed calls into RESULTS/REGISTRY
-# constants — they are mutable on purpose.
-Style/MutableConstant:
-  Exclude:
-    - test/**/*
+Layout/FirstArrayElementIndentation:
+  Enabled: true
+  EnforcedStyle: consistent
 
-# Compact `private def` fixture stubs.
-Style/AccessModifierDeclarations:
-  Exclude:
-    - test/support/fixtures.rb
+Layout/DotPosition:
+  Enabled: true
+
+Layout/FirstMethodArgumentLineBreak:
+  Enabled: true
+  AllowMultilineFinalElement: true
+
+Layout/MultilineMethodCallBraceLayout:
+  Enabled: true
+
+Layout/FirstArgumentIndentation:
+  Enabled: true
+  EnforcedStyle: consistent
+
+Layout/ClosingParenthesisIndentation:
+  Enabled: true
+
+Layout/MultilineMethodArgumentLineBreaks:
+  Enabled: true
+  AllowMultilineFinalElement: true
+
+Layout/MultilineHashKeyLineBreaks:
+  Enabled: true
+  AllowMultilineFinalElement: true
+
+Layout/HashAlignment:
+  Enabled: true
